@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-074810-9130-van-berkel-bosma-2026-conjecture-9",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $f,d$, let $S_{f,f+d}=(s_n)_{n\\ge 0}$ be the strictly increasing greedy sequence with $s_0=f$ and $s_1=f+d$. For every $n\\ge 0$, choose $s_{n+2}$ as the least integer above $s_{n+1}$ that differs from every sum $s_i+s_j$ with $0\\le i<j\\le n+1$.\n\nWrite $d=r+2fh$ with $1\\le r\\le 2f$ and $h\\ge 0$. Let $K_r$ be the formula in Definition 8 evaluated at these parameters, including the corrections in (k) for $f\\ge 5$ and the tables for $1\\le f\\le 4$. For $f=r=2$, the explicit entries for $h=0,1,2$ take precedence over the overlapping general row, as in Example 10.\n\nThe conjecture asserts that the first differences $D_n=s_{n+1}-s_n$ are ultimately periodic and that their preperiod equals $K_r$. The preperiod is the least $k\\ge 0$ such that a positive integer $p$ satisfies $D_{n+p}=D_n$ for every $n\\ge k$.",
+          "title": "Van Berkel–Bosma Conjecture 9 on preperiods of strict greedy 2-sumfree sequences",
+          "value": "The proposed formula would give the exact number of initial gaps to discard before the repeating differences begin, for every pair of seeds."
+        },
+        "zh": {
+          "statement": "对任意正整数 $f,d$，设 $S_{f,f+d}=(s_n)_{n\\ge 0}$ 是首两项为 $s_0=f$、$s_1=f+d$ 的严格递增贪心序列。对每个 $n\\ge 0$，取 $s_{n+2}$ 为大于 $s_{n+1}$ 且与所有满足 $0\\le i<j\\le n+1$ 的两项之和 $s_i+s_j$ 均不相等的最小整数。\n\n写成 $d=r+2fh$，其中 $1\\le r\\le 2f$、$h\\ge 0$。将这些参数代入定义 8 的公式 $K_r$，包括 $f\\ge 5$ 时 (k) 所列的修正和 $1\\le f\\le 4$ 时的分段公式。对于 $f=r=2$，按例 10 的取值，$h=0,1,2$ 的单列值优先于与之重叠的通式。\n\n猜想断言一阶差分序列 $D_n=s_{n+1}-s_n$ 最终周期，且其预周期长度等于 $K_r$。预周期长度是使得存在正整数 $p$、对所有 $n\\ge k$ 都有 $D_{n+p}=D_n$ 的最小非负整数 $k$。",
+          "title": "Van Berkel–Bosma 关于严格贪心 2-无和序列预周期的猜想 9",
+          "value": "所提公式若成立，就能对每组初值精确给出一阶差分开始重复之前需要舍去的初始差分数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daan van Berkel",
+          "Wieb Bosma"
+        ],
+        "locator": "§3, Conjecture 9, p. 10. Definition 8 is on pp. 7–10. §1, pp. 1–2, defines the greedy sequence and the minimal preperiod. Page references use the printed and PDF numbering.",
+        "path": "README.md",
+        "prior_credit": "Daan van Berkel and Wieb Bosma posed the universal conjecture in arXiv:2609.18522v1. TrureTuring formalized a counterexample to Definition 8 as printed using the seeds 5 and 21.",
+        "revision": "32b031dfb62065959849373f3f8e1dfb29fd329b",
+        "sha256": "2190d7d5842acde3228a85bc9f1a1d1dfed0549dff91ce6f79b86321917d2b1a"
+      },
+      "state": "preparing",
+      "target_digest": "d9879790e648f2d0470589ff1ca0f82cdbfd45093281102ca8ed2fdfa58430c2"
+    }
+  }
 }
