@@ -24,6 +24,30 @@
           "value": "所提公式若成立，就能对每组初值精确给出一阶差分开始重复之前需要舍去的初始差分数。"
         }
       },
+      "review": {
+        "boundary_cases": "The review covers f = 1, d = 1, k = 0, the representative r = 2f, corrections at small h and the f = r = 2 overlap resolved by Example 10.",
+        "correspondence": {
+          "conclusion": "For each admissible sequence the target requires a natural preperiod k with the exact predicted value and a repeating tail, and rules out every earlier start.",
+          "correspondence": "The frozen README and both portal languages encode the same seed domain, recurrence, residue decomposition, positive tail period, minimal preperiod and exact value as the frozen Lean target.",
+          "definitions": "The next natural is the least larger number avoiding distinct-index sums. First differences use index n for the source index n + 1. The formula uses the positive residue representative modulo 2f.",
+          "hypotheses": "The seed pair is f and f + d with f and d positive. The quantified sequence satisfies the source recurrence at every index.",
+          "reviewer": "site-review-26RI2-iaCeEtLH8Jo78vhPHrM5nWY_8UXOxoye0tgcs",
+          "scope": "The target is the affirmative preperiod prediction of Conjecture 9 using the displayed formula. Conjectures 1 and 5 are separately posed on pp. 2 and 6. The proposed proof uses a negation of the specialization at seeds 5 and 21.",
+          "source_statement": "Conjecture 9 in §3, p. 10 of arXiv:2609.18522v1 makes a universal positive-seed prediction. The frozen README spells out the sequence and preperiod from §1, pp. 1–2, and refers to Definition 8, pp. 7–10."
+        },
+        "dependencies": "The source definitions are in §1 and Definition 8 and the exact claim is in Conjecture 9. Frozen Target.lean imports Mathlib. The fixed disproof declaration is a dependency of Solution.lean.",
+        "domains": "All seed parameters, indices, periods and preperiods are natural numbers with the positivity conditions stated in the source. Formula coefficients and the final value comparison use exact rationals.",
+        "evidence": {
+          "audit_sha256": "ef50b24a7de52368d7d26280f5562f357706cc2557b3e89274cc78daae2002c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f529323b3b5511741b665770a91b678f31863ea67aae3ad20283b09f429fc6fc"
+        },
+        "nonvacuity": "Each step forbids only finitely many sums and chooses the least remaining integer above the previous term. This determines a sequence for every permitted pair, so the implication imposes the formula at every such pair.",
+        "preparer": "site-publication-32b031dfb62065959849373f3f8e1dfb29fd329b",
+        "reviewer": "site-review-26RI2-iaCeEtLH8Jo78vhPHrM5nWY_8UXOxoye0tgcs",
+        "source_sha256": "2190d7d5842acde3228a85bc9f1a1d1dfed0549dff91ce6f79b86321917d2b1a",
+        "target_digest": "d9879790e648f2d0470589ff1ca0f82cdbfd45093281102ca8ed2fdfa58430c2"
+      },
       "source": {
         "authors": [
           "Daan van Berkel",
@@ -35,7 +59,7 @@
         "revision": "32b031dfb62065959849373f3f8e1dfb29fd329b",
         "sha256": "2190d7d5842acde3228a85bc9f1a1d1dfed0549dff91ce6f79b86321917d2b1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d9879790e648f2d0470589ff1ca0f82cdbfd45093281102ca8ed2fdfa58430c2"
     }
   }

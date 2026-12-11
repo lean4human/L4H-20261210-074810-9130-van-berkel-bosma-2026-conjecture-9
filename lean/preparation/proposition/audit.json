@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes f = 1 and d = 1 and excludes the zero first seed and equal seeds.",
+      "clause": "positive-seeds",
+      "conclusion": "Each admissible seed pair and sequence incurs the same existence and exact minimal preperiod obligation.",
+      "definitions": "In the paper g exceeds f and d is g minus f. The target writes the same seed pair as f and f + d.",
+      "dependencies": "The substitution uses natural number arithmetic and the sequence is related to the seeds through strictGreedyTwoSumfree.",
+      "hypotheses": "The two positive bounds encode exactly f ≥ 1 and g > f under the substitution g = f + d.",
+      "nonvacuity": "For every permitted seed pair the next-step forbidden set is finite and a least integer above the current entry exists outside it.",
+      "quantifiers": "The target quantifies over every natural f and d with both positive and then over every sequence satisfying the specified recurrence at those seeds.",
+      "scope_and_credit": "The seed domain is the one posed by Daan van Berkel and Wieb Bosma in §1 and reiterated in Conjecture 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the prefix consists of the two seeds. The pair i = 0, j = 1 is included and a doubled entry is excluded from the forbidden sums.",
+      "clause": "strict-greedy-rule",
+      "conclusion": "The chosen term and minimality inequality together encode the unique least admissible next term at every step.",
+      "definitions": "The next term lies strictly above its predecessor, avoids sums of distinct entries in the prefix and is at most every admissible larger integer.",
+      "dependencies": "avoidsDistinctSums gives the forbidden-pair test and strictGreedyTwoSumfree combines it with seed values, strict increase and least choice.",
+      "hypotheses": "The first two terms are prescribed. Strict increase ensures that distinct indices are exactly distinct entries for the sum restriction.",
+      "nonvacuity": "A number above both the last term and all finitely many forbidden sums is admissible. Iteration and uniqueness of the least choice determine the sequence.",
+      "quantifiers": "The recurrence holds for every natural n, considers every pair i < j ≤ n + 1 and compares with every admissible candidate z.",
+      "scope_and_credit": "The recurrence is that of §1, p. 1 of van Berkel and Bosma. The target treats it as a defining predicate for the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A multiple of 2f uses r = 2f. At f = r = 2 the explicit h = 0, 1, 2 entries agree with Example 10 at d = 2, 6, 10, and the general row covers h ≥ 3.",
+      "clause": "definition-8",
+      "conclusion": "The large-seed definition implements (a)–(j) and adds all applicable corrections (k0)–(k7). The small-seed definition covers all twenty residue rows for f = 1 through 4.",
+      "definitions": "Taking the quotient and remainder of d − 1 by 2f gives d = r + 2fh and 1 ≤ r ≤ 2f. Exact rational coefficients encode the displayed polynomials.",
+      "dependencies": "The branches use Definition 8, pp. 7–10. In (h) and (i) natural division gives floor((f + 1)/2) and rational subtraction lets s have either sign.",
+      "hypotheses": "Positivity of f makes the modulus positive and positivity of d makes the shift by one exact. The selected residues determine the remaining branches.",
+      "nonvacuity": "For positive f and d the chosen remainder covers exactly one large or small branch. The fallback value in definition8Small is unreachable on these inputs.",
+      "quantifiers": "Every positive f and d yields one natural remainder representative r and quotient h. The split at f = 5 includes all valid inputs.",
+      "scope_and_credit": "The printed formula belongs to van Berkel and Bosma. The explicit-entry precedence resolves the overlap on p. 8, while the conflicting value at f = 5, d = 16 is recorded separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first gap is s_1 − s_0 = d. At start zero the comparison covers that gap, and at start k it covers the first gap after discarding k gaps.",
+      "clause": "one-step-differences",
+      "conclusion": "Equality with the shifted gap expresses periodicity of the first differences, with the same sequence and the same shift in both presentations.",
+      "definitions": "firstDifference measures the next term minus the current term. The source writes the same gap as s_i − s_(i−1) with i = n + 1.",
+      "dependencies": "The equality in gapPeriodicFrom uses firstDifference at indices n and n + period. Reversing the written sides of the equality leaves it equivalent.",
+      "hypotheses": "Strict increase makes the natural subtraction exact. A candidate period is positive when it is used to witness a preperiod.",
+      "nonvacuity": "The first difference exists at every natural index because the source recurrence constructs an infinite sequence from the two seeds.",
+      "quantifiers": "The target uses all natural indices for the differences. A periodicity assertion compares both indexed gaps for every n at or beyond its stated start.",
+      "scope_and_credit": "Section 1, pp. 1–2 defines the difference sequence and the equivalent characteristic sequence interpretation. This target uses first differences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target permits k = 0 and the earlier-start condition then has an empty domain. At k > 0 it tests all j from zero through k − 1.",
+      "clause": "minimal-preperiod",
+      "conclusion": "The first conjunct requires a periodic tail and the second excludes every earlier start, so the claimed length is attained and minimal.",
+      "definitions": "hasGapPreperiod implements the least number of initial gaps to discard, independent of which positive period witnesses the tail equality.",
+      "dependencies": "The preperiod predicate uses gapPeriodicFrom. Section 1, p. 2 explicitly states that the lengths are taken to be minimal.",
+      "hypotheses": "The sequence satisfies the strict greedy recurrence. The witness k is a natural number and all permitted periods satisfy 0 < p.",
+      "nonvacuity": "The existence of a positive-period witness at k is an explicit obligation. The lower-bound clause by itself would hold even without any periodic tail.",
+      "quantifiers": "There exists a positive period at k and for every earlier j every positive period fails at that earlier start.",
+      "scope_and_credit": "Conjecture 9 prescribes the minimal preperiod. Conjecture 5 in §2 separately prescribes the minimal period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With f = 5 and d = 16, the residue is 6 and h is 1. Definition 8(e) gives 30 and (k1) subtracts 21. Example 10 lists 15 for that pair.",
+      "clause": "exact-prediction",
+      "conclusion": "The same k must be a minimal preperiod and equal K_r. This encodes the affirmative assertion of Conjecture 9, so its disproof has type ¬ wishpool_target_prop.",
+      "definitions": "The rational value from Definition 8 is compared to the exact rational cast of the natural minimal preperiod.",
+      "dependencies": "This target uses Mathlib and its local definitions. The proposed Solution.lean cites the fixed TrureTuring result at the seeds 5 and 21.",
+      "hypotheses": "Only the positive seeds and the strict greedy definition are assumed. The target places periodicity and the formula equality inside the conclusion.",
+      "nonvacuity": "Under the universal assertion the source sequence with seeds 5 and 21 must have preperiod 9. The fixed TrureTuring theorem exhibits an admissible sequence that contradicts that requirement.",
+      "quantifiers": "The equality and minimality are required for a natural witness k at every positive f and d and every sequence satisfying the recurrence.",
+      "scope_and_credit": "Van Berkel and Bosma posed the universal conjecture. TrureTuring refutes the displayed prediction via the case (5, 16). Theorem 16 reports a finite check whose preperiod claim conflicts with the printed formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f529323b3b5511741b665770a91b678f31863ea67aae3ad20283b09f429fc6fc",
+  "repository": "lean4human/L4H-20261210-074810-9130-van-berkel-bosma-2026-conjecture-9",
+  "reviewer_operation": "site-review-26RI2-iaCeEtLH8Jo78vhPHrM5nWY_8UXOxoye0tgcs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement and assumptions cover all of Conjecture 9 in arXiv:2609.18522v1. Section 1 fixes the source recurrence and minimal positive-period tail convention. Sections 2 and 3 distinguish period from preperiod. The Lean target includes every required seed and residue, all cases of Definition 8 and the exact attained minimum. At f = r = 2 the special entries take precedence as in Example 10. At f = 5 and d = 16 Definition 8(e) and (k1) give 9, while Example 10 gives 15. Theorem 16 reports computational confirmation on a range containing this case. The frozen claim follows the displayed formula and the fixed citation refutes that claim.",
+  "source_digest": "2190d7d5842acde3228a85bc9f1a1d1dfed0549dff91ce6f79b86321917d2b1a",
+  "target_id": "proposition"
+}
